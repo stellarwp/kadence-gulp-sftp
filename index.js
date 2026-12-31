@@ -199,6 +199,11 @@ module.exports = function (options) {
             connection_options.readyTimeout = options.timeout;
         }
 
+        // Lets servers that only support older algorithms opt back in to them.
+        if(options.algorithms){
+            connection_options.algorithms = options.algorithms;
+        }
+
         c.connect(connection_options);
 
         /*
