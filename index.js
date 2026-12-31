@@ -5,7 +5,7 @@ var fs = require('fs');
 var gutil = require('gulp-util');
 var util = require('util');
 var through = require('through2');
-var Connection = require('ssh2');
+var Connection = require('ssh2').Client;
 var async = require('async');
 var parents = require('parents');
 var Stream = require('stream');
@@ -197,6 +197,11 @@ module.exports = function (options) {
 
         if(options.timeout){
             connection_options.readyTimeout = options.timeout;
+        }
+
+        // Lets servers that only support older algorithms opt back in to them.
+        if(options.algorithms){
+            connection_options.algorithms = options.algorithms;
         }
 
         c.connect(connection_options);
